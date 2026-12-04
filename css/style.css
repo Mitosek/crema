@@ -380,6 +380,16 @@ dt { font-weight: 600; }
 .milk .link { margin-top: 1rem; }
 .steps .link { margin-top: .8rem; }
 
+/* ================= KAVÁRNY ================= */
+.cafes__find, .cafes form, .cafes__links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.cafes form { flex: 1; flex-wrap: nowrap; gap: .75rem; max-width: 460px; }
+.cafes .search { flex: 1; }
+.btn--line { background: none; color: var(--zelena); }
+.btn--line:hover { color: var(--smetana); }
+.cafes [role="status"] { min-height: 1.6em; margin-block: 1.2rem .8rem; font-weight: 500; }
+.cafes iframe { display: block; width: 100%; height: clamp(380px, 62svh, 620px); border: 0; border-radius: 12px; background: var(--salvej); }
+.cafes__links { margin-block: 1.2rem 1.5rem; }
+
 /* ================= ZAJÍMAVOSTI ================= */
 .quiz { min-height: 430px; padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: 14px; background: linear-gradient(120deg, var(--zelena), #2b5a41); color: var(--smetana); display: flex; flex-direction: column; align-items: flex-start; }
 .quiz h2 { margin-block: .8rem 2rem; max-width: 20em; }
@@ -477,8 +487,13 @@ option { background: var(--smetana); }
 }
 
 @media (max-width: 560px) {
-  .top nav { gap: .75rem; font-size: 1rem; }
-  .logo { font-size: 1.35rem; }
+  :root { --lista: 92px; }
+  .top__in { flex-direction: column; justify-content: center; gap: 0; }
+  .top nav { width: 100%; justify-content: space-between; gap: .4rem; font-size: 1rem; }
+  .logo { font-size: 1.45rem; padding-block: .3rem; }
+  .foot nav { flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; }
+  .foot__in { justify-content: center; }
+  .cafes form { flex: 1 0 100%; max-width: none; }
   .shelf ul { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
   .cup .photo { height: 180px; }
   .cup .photo__empty { inset: 15% 8% 0; padding: .4rem; }
@@ -492,8 +507,7 @@ option { background: var(--smetana); }
 
 @media (max-width: 355px) {
   .top .wrap { width: calc(100% - 1.5rem); }
-  .top nav { gap: .42rem; font-size: .94rem; }
-  .logo { font-size: 1.15rem; }
+  .top nav { font-size: .94rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

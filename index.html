@@ -23,6 +23,7 @@
         <a href="#/o-kave" data-nav="o-kave">O kávě</a>
         <a href="#/kavy" data-nav="kavy">Kávy</a>
         <a href="#/priprava" data-nav="priprava">Příprava</a>
+        <a href="#/kavarny" data-nav="kavarny">Kavárny</a>
         <a href="#/zajimavosti" data-nav="zajimavosti">Zajímavosti</a>
       </nav>
     </div>
@@ -286,6 +287,28 @@
       </div>
     </section>
 
+    <!-- ================= KAVÁRNY ================= -->
+    <section class="view" data-view="kavarny" hidden>
+      <div class="intro wrap">
+        <h1>Kavárny poblízku</h1>
+        <p class="lead">Najdi si, kam zajít na kávu. Otevírací dobu, fotky a často i nabídku uvidíš po otevření kavárny v mapách.</p>
+      </div>
+      <div class="wrap cafes">
+        <div class="cafes__find">
+          <button type="button" class="btn" id="cafe-near">Najít kolem mě</button>
+          <form id="cafe-form">
+            <label class="search"><span class="sr">Město nebo adresa</span>
+              <input type="search" id="cafe-place" placeholder="Nebo napiš město či adresu" autocomplete="address-level2" required>
+            </label>
+            <button class="btn btn--line">Hledat</button>
+          </form>
+        </div>
+        <p id="cafe-status" role="status"></p>
+        <div id="cafe-map"></div>
+        <p class="small">Mapa se načte z Googlu, až když něco vyhledáš. Dostane hledané místo, nebo tvou přibližnou polohu. Crema si je neukládá.</p>
+      </div>
+    </section>
+
     <!-- ================= ZAJÍMAVOSTI ================= -->
     <section class="view" data-view="zajimavosti" hidden>
       <div class="intro wrap">
@@ -324,13 +347,14 @@
     <div class="wrap foot__in">
       <a class="logo" href="#/">Crema</a>
       <nav aria-label="Navigace v patičce">
-        <a href="#/o-kave">O kávě</a><a href="#/kavy">Kávy</a><a href="#/priprava">Příprava</a><a href="#/zajimavosti">Zajímavosti</a>
+        <a href="#/o-kave">O kávě</a><a href="#/kavy">Kávy</a><a href="#/priprava">Příprava</a><a href="#/kavarny">Kavárny</a><a href="#/zajimavosti">Zajímavosti</a>
       </nav>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/priprava.js"></script>
+  <script src="js/kavarny.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

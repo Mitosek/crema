@@ -377,7 +377,7 @@
   /* ---------- Přepínání stránek ---------- */
   const TITULKY = {
     uvod: 'Crema – co je ve tvém šálku', 'o-kave': 'O kávě – Crema',
-    kavy: 'Kávy – Crema', priprava: 'Příprava espressa – Crema', zajimavosti: 'Zajímavosti – Crema'
+    kavy: 'Kávy – Crema', priprava: 'Příprava espressa – Crema', kavarny: 'Kavárny poblízku – Crema', zajimavosti: 'Zajímavosti – Crema'
   };
   const pozice = new Map();
   let aktualni = null;
