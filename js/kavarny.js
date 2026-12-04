@@ -213,13 +213,19 @@ function otevreno(tyden, ted) {
     mapa = m;
   }
 
+  function spustMapu() {
+    $('cafe-map').replaceChildren();
+    postavMapu().then(priblizMapu).catch(() => {
+      $('cafe-map').innerHTML = '<p>Mapu se nepodařilo načíst. Zkontroluj internet, seznam kaváren funguje i bez ní.</p>';
+      addEventListener('online', spustMapu, { once: true }); /* aplikace na ploše nemá tlačítko pro obnovení */
+    });
+  }
+
   /* Data i mapa se stahují, až když někdo záložku otevře. Když mapa nejde, seznam funguje dál. */
   function pripravit() {
     return priprava ??= pridej('script', { src: `js/kavarny-data.js?${verze}` }).then(() => {
       $('cafe-date').textContent = KAVARNY_DATUM;
-      postavMapu().then(priblizMapu).catch(() => {
-        $('cafe-map').innerHTML = '<p>Mapu se nepodařilo načíst, seznam kaváren ale funguje.</p>';
-      });
+      spustMapu();
     }).catch(e => { priprava = null; throw e; });
   }
   const otevriZalozku = () => {
@@ -240,7 +246,7 @@ function otevreno(tyden, ted) {
       const [nalez] = await r.json();
       if (!nalez) { stav.textContent = `Místo „${misto}“ jsme nenašli. Zkus ho napsat jinak.`; return; }
       ukazOkoli([+nalez.lon, +nalez.lat], `Nejblíž místu ${nalez.name || misto}`);
-    } catch { stav.textContent = 'Hledání teď nefunguje. Zkus to za chvíli.'; }
+    } catch { stav.textContent = 'Hledání teď nefunguje. Zkontroluj internet a zkus to znovu.'; }
   });
 
   kolem.addEventListener('click', () => {

@@ -4,6 +4,7 @@
 (() => {
   'use strict';
 
+  const verze = new URL(document.currentScript.src).search;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const klid = matchMedia('(prefers-reduced-motion: reduce)');
@@ -470,5 +471,30 @@
       img.src = mala(nazev);
       predem.push(img);
     });
+    if ('serviceWorker' in navigator) ulozWeb().catch(() => {}); /* bez uložení web funguje dál, jen ne offline */
   }, 300));
+
+  /* Uloží web do zařízení, aby šel otevřít i bez internetu. Zbytek řeší sw.js. */
+  async function ulozWeb() {
+    await navigator.serviceWorker.register('sw.js');
+    const pisma = $('link[rel="stylesheet"][href*="googleapis"]').href;
+    const sklad = await caches.open('crema');
+    const soubory = [
+      ...$$('script[src^="js/"]').map(s => s.src), $('link[href*="style.css"]').href, pisma,
+      `js/kavarny-data.js${verze}`, 'images/ikona-48.png',
+      ...$$('[data-photo]').map(m => mala(m.dataset.photo)),
+      ...(await (await fetch(pisma)).text()).match(/https:\/\/fonts\.gstatic\.com\/[^)"']+/g)
+    ];
+    await Promise.all([...new Set(soubory)].map(async u => {
+      if (!await sklad.match(u, { ignoreVary: true })) await sklad.add(u);
+    }));
+    /* stránka se uloží až po souborech a jen ve stejné verzi, jinak by se offline rozbila */
+    const stranka = await fetch('./');
+    if (!stranka.ok || !(await stranka.clone().text()).includes(`app.js${verze}"`)) return;
+    await sklad.put('./', stranka);
+    for (const p of await sklad.keys()) {
+      const v = new URL(p.url).search;
+      if (v.startsWith('?v=') && v !== verze) await sklad.delete(p);
+    }
+  }
 })();

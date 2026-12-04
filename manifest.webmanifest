@@ -1,0 +1,17 @@
+{
+  "name": "Crema",
+  "short_name": "Crema",
+  "description": "Co je ve tvém šálku: dvacet káv, příprava espressa a kavárny poblízku.",
+  "lang": "cs",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8efe8",
+  "theme_color": "#f8efe8",
+  "icons": [
+    { "src": "images/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
