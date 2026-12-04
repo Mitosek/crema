@@ -41,7 +41,7 @@ function otevreno(tyden, ted) {
   const DNY = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
   const PO = 10;
 
-  let mapa = null, bublina = null, ja = null, serazene = [], kolik = PO, priprava = null;
+  let mapa = null, bublina = null, ja = null, serazene = [], naMape = [], kolik = PO, priprava = null;
 
   const text = s => s.replace(/[&<>"']/g, z => `&#${z.charCodeAt(0)};`);
   const pridej = (tag, vlastnosti) => new Promise((ok, chyba) => {
@@ -55,11 +55,11 @@ function otevreno(tyden, ted) {
   const km = d => d < 1 ? `${Math.max(10, Math.round(d * 100) * 10)} m` : `${d.toFixed(1).replace('.', ',')} km`;
 
   function karta(k, i, vMape) {
-    const [nazev, lng, lat, tyden, adresa, web, tel] = k;
+    const [nazev, lng, lat, tyden, adresa, web, tel, cislo] = k;
     const o = tyden && otevreno(tyden, new Date());
     const hledej = encodeURIComponent(`${nazev} ${adresa.split(', ').pop()}`.trim());
     return `
-      <h3>${vMape ? text(nazev) : `<button type="button" data-kavarna="${i}">${text(nazev)}</button>`}</h3>
+      <div class="cafe__head"><h3>${vMape ? text(nazev) : `<button type="button" data-kavarna="${i}">${text(nazev)}</button>`}</h3>${oblibene.tlacitko(`kavarna:${cislo}`, text(nazev))}</div>
       <p class="cafe__where">${[ja && km(vzdalenost(k, ja)), text(adresa)].filter(Boolean).join(' · ')}</p>
       ${o ? `<details><summary class="${o.ano ? 'is-open' : ''}">${o.text}</summary>
         <dl>${tyden.split('|').map((d, j) => `<div><dt>${DNY[j]}</dt><dd>${d.replace(/-/g, '–').replace(/,/g, ', ') || 'zavřeno'}</dd></div>`).join('')}</dl></details>`
@@ -76,21 +76,43 @@ function otevreno(tyden, ted) {
     dalsi.hidden = kolik >= serazene.length;
   }
 
+  function ukaz(indexy, popis, body) {
+    serazene = indexy;
+    kolik = PO;
+    naMape = body;
+    stav.textContent = popis;
+    vypis();
+    priblizMapu();
+  }
+
+  function priblizMapu() {
+    if (!mapa) return;
+    bublina?.remove();
+    if (ja) mapa.getSource('ja').setData({ type: 'Point', coordinates: ja });
+    if (!naMape.length) return;
+    const meze = new maplibregl.LngLatBounds(naMape[0], naMape[0]);
+    naMape.forEach(b => meze.extend(b));
+    mapa.fitBounds(meze, { padding: 50, maxZoom: 16 });
+  }
+
+  const souradnice = i => KAVARNY[i].slice(1, 3);
+  const jeOblibena = k => oblibene.ma(`kavarna:${k[7]}`);
+
   /* Seřadí kavárny od zadaného místa a přiblíží na ně mapu */
   function ukazOkoli(stred, popis) {
     ja = stred;
-    kolik = PO;
     const d = KAVARNY.map(k => vzdalenost(k, stred));
-    serazene = d.map((_, i) => i).filter(i => d[i] < 30).sort((a, b) => d[a] - d[b]).slice(0, 100);
-    stav.textContent = serazene.length ? popis : 'Do 30 km odsud žádnou kavárnu neznáme. Mapa je jen pro Česko.';
-    vypis();
-    if (!mapa) return;
-    bublina?.remove();
-    mapa.getSource('ja').setData({ type: 'Point', coordinates: stred });
-    if (!serazene.length) return;
-    const meze = new maplibregl.LngLatBounds(stred, stred);
-    serazene.slice(0, 5).forEach(i => meze.extend(KAVARNY[i].slice(1, 3)));
-    mapa.fitBounds(meze, { padding: 50, maxZoom: 16 });
+    const blizko = d.map((_, i) => i).filter(i => d[i] < 30).sort((a, b) => d[a] - d[b]).slice(0, 100);
+    ukaz(blizko, blizko.length ? popis : 'Do 30 km odsud žádnou kavárnu neznáme. Mapa je jen pro Česko.',
+      blizko.length ? [stred, ...blizko.slice(0, 5).map(souradnice)] : []);
+  }
+
+  function ukazOblibene() {
+    const moje = KAVARNY.map((_, i) => i).filter(i => jeOblibena(KAVARNY[i])).sort((a, b) => ja
+      ? vzdalenost(KAVARNY[a], ja) - vzdalenost(KAVARNY[b], ja)
+      : KAVARNY[a][0].localeCompare(KAVARNY[b][0], 'cs'));
+    if (moje.length) ukaz(moje, 'Tvoje oblíbené kavárny', moje.map(souradnice));
+    else stav.textContent = 'Zatím nemáš žádnou oblíbenou kavárnu. Klepni u některé na srdíčko.';
   }
 
   function vyber(i) {
@@ -144,17 +166,26 @@ function otevreno(tyden, ted) {
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     await new Promise(ok => m.once('load', ok));
 
-    /* špendlík: zelené kolečko s hrníčkem */
-    const ikona = new Image(60, 60);
-    ikona.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#17402a" stroke="#f8efe8" stroke-width="2"/><path d="M9 11.5h10v4.5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z" fill="#f8efe8"/><path d="M19 12.7h1a1.9 1.9 0 0 1 0 3.8h-1" fill="none" stroke="#f8efe8" stroke-width="1.4"/></svg>`)}`;
-    await ikona.decode();
-    m.addImage('hrnek', ikona, { pixelRatio: 2 });
+    /* špendlíky: zelený s hrníčkem, oblíbený světlý se srdíčkem */
+    const spendlik = async (nazev, pozadi, okraj, kresba) => {
+      const ikona = new Image(60, 60);
+      ikona.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="${pozadi}" stroke="${okraj}" stroke-width="2"/>${kresba}</svg>`)}`;
+      await ikona.decode();
+      m.addImage(nazev, ikona, { pixelRatio: 2 });
+    };
+    await spendlik('hrnek', '#17402a', '#f8efe8', '<path d="M9 11.5h10v4.5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z" fill="#f8efe8"/><path d="M19 12.7h1a1.9 1.9 0 0 1 0 3.8h-1" fill="none" stroke="#f8efe8" stroke-width="1.4"/>');
+    await spendlik('srdce', '#f8efe8', '#17402a', '<path transform="translate(6 6) scale(.75)" d="M12 20.5C5 15.6 3 12.3 3 8.900A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.900c0 3.400-2 6.700-9 11.600z" fill="#17402a"/>');
 
+    const body = ktere => ({ type: 'FeatureCollection', features: KAVARNY.flatMap((k, i) => ktere(k)
+      ? [{ type: 'Feature', properties: { i, nazev: k[0] }, geometry: { type: 'Point', coordinates: k.slice(1, 3) } }] : []) });
     m.addSource('kavarny', {
       type: 'geojson', cluster: true, clusterRadius: 46, clusterMaxZoom: 14,
-      data: { type: 'FeatureCollection', features: KAVARNY.map((k, i) => ({ type: 'Feature', properties: { i, nazev: k[0] }, geometry: { type: 'Point', coordinates: k.slice(1, 3) } })) }
+      data: body(() => true)
     });
     m.addSource('ja', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    /* oblíbené jsou zvlášť, aby se neschovaly do shluků */
+    m.addSource('oblibene', { type: 'geojson', data: body(jeOblibena) });
+    document.addEventListener('oblibene', () => m.getSource('oblibene').setData(body(jeOblibena)));
     const pismo = ['Noto Sans Bold'];
     m.addLayer({ id: 'shluky', type: 'circle', source: 'kavarny', filter: ['has', 'point_count'],
       paint: { 'circle-color': '#17402a', 'circle-stroke-color': '#f8efe8', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 100, 25] } });
@@ -163,15 +194,19 @@ function otevreno(tyden, ted) {
     m.addLayer({ id: 'kavarny', type: 'symbol', source: 'kavarny', filter: ['!', ['has', 'point_count']],
       layout: { 'icon-image': 'hrnek', 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 14, ['get', 'nazev']], 'text-font': pismo, 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.3], 'text-max-width': 9, 'text-optional': true },
       paint: { 'text-color': '#17402a', 'text-halo-color': '#f8efe8', 'text-halo-width': 1.6 } });
+    m.addLayer({ id: 'oblibene', type: 'symbol', source: 'oblibene',
+      layout: { 'icon-image': 'srdce', 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 10, ['get', 'nazev']], 'text-font': pismo, 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.3], 'text-max-width': 9, 'text-optional': true },
+      paint: { 'text-color': '#17402a', 'text-halo-color': '#f8efe8', 'text-halo-width': 1.6 } });
     m.addLayer({ id: 'ja', type: 'circle', source: 'ja',
       paint: { 'circle-color': '#b37f4c', 'circle-radius': 8, 'circle-stroke-color': '#fffaf5', 'circle-stroke-width': 3 } });
 
-    m.on('click', 'kavarny', e => vyber(e.features[0].properties.i));
-    m.on('click', 'shluky', async e => {
-      const f = e.features[0];
+    m.on('click', async e => {
+      const f = m.queryRenderedFeatures(e.point, { layers: ['oblibene', 'kavarny', 'shluky'] })[0];
+      if (!f) return;
+      if (f.layer.id !== 'shluky') return vyber(f.properties.i);
       m.easeTo({ center: f.geometry.coordinates, zoom: await m.getSource('kavarny').getClusterExpansionZoom(f.properties.cluster_id) + .3 });
     });
-    ['kavarny', 'shluky'].forEach(v => {
+    ['oblibene', 'kavarny', 'shluky'].forEach(v => {
       m.on('mouseenter', v, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', v, () => { m.getCanvas().style.cursor = ''; });
     });
@@ -182,7 +217,7 @@ function otevreno(tyden, ted) {
   function pripravit() {
     return priprava ??= pridej('script', { src: `js/kavarny-data.js?${verze}` }).then(() => {
       $('cafe-date').textContent = KAVARNY_DATUM;
-      postavMapu().then(() => { if (ja) ukazOkoli(ja, stav.textContent); }).catch(() => {
+      postavMapu().then(priblizMapu).catch(() => {
         $('cafe-map').innerHTML = '<p>Mapu se nepodařilo načíst, seznam kaváren ale funguje.</p>';
       });
     }).catch(e => { priprava = null; throw e; });
@@ -224,6 +259,9 @@ function otevreno(tyden, ted) {
         .catch(() => { stav.textContent = 'Kavárny se nepodařilo načíst. Zkus stránku obnovit.'; });
     }, chyba, { timeout: 15000, maximumAge: 300000 });
   });
+
+  $('cafe-fav').addEventListener('click', () => pripravit().then(ukazOblibene)
+    .catch(() => { stav.textContent = 'Kavárny se nepodařilo načíst. Zkus stránku obnovit.'; }));
 
   dalsi.addEventListener('click', () => { kolik += PO; vypis(); });
   seznam.addEventListener('click', e => {

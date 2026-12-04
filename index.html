@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="preload" as="image" href="images/male/kavovar.webp" fetchpriority="high">
 </head>
 <body>
@@ -296,6 +296,7 @@
       <div class="wrap cafes">
         <div class="cafes__find">
           <button type="button" class="btn" id="cafe-near">Najít kolem mě</button>
+          <button type="button" class="btn btn--line" id="cafe-fav">Oblíbené</button>
           <form id="cafe-form">
             <label class="search"><span class="sr">Město nebo adresa</span>
               <input type="search" id="cafe-place" placeholder="Nebo napiš město či adresu" autocomplete="address-level2" required>
@@ -311,7 +312,7 @@
             <button type="button" class="btn btn--line" id="cafe-more" hidden>Další kavárny</button>
           </div>
         </div>
-        <p class="small">Údaje jsou z OpenStreetMap, kam je doplňují dobrovolníci, naposledy staženo <span id="cafe-date"></span>. Před delší cestou a o svátcích si otevírací dobu ověř. Tvoji polohu si Crema neukládá.</p>
+        <p class="small">Údaje jsou z OpenStreetMap, kam je doplňují dobrovolníci, naposledy staženo <span id="cafe-date"></span>. Před delší cestou a o svátcích si otevírací dobu ověř. Tvoji polohu si Crema neukládá, oblíbené zůstávají jen v tomhle prohlížeči.</p>
       </div>
     </section>
 
@@ -358,9 +359,10 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/priprava.js?v=3"></script>
-  <script src="js/kavarny.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/oblibene.js?v=4"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/priprava.js?v=4"></script>
+  <script src="js/kavarny.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

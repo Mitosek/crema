@@ -130,7 +130,7 @@
   const hledani = $('#search');
   let typ = '';
 
-  $('#chips').innerHTML = [{ id: '', nazev: 'Všechny' }, ...KATEGORIE]
+  $('#chips').innerHTML = [{ id: '', nazev: 'Všechny' }, ...KATEGORIE, { id: 'oblibene', nazev: 'Oblíbené' }]
     .map(k => `<button type="button" data-typ="${k.id}">${k.nazev}</button>`).join('');
 
   const bezHacku = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -139,6 +139,7 @@
 
   const karta = k => `
     <li class="cup" data-id="${k.id}">
+      ${oblibene.tlacitko(`kava:${k.id}`, k.nazev)}
       <a href="#/kavy/${k.id}">
         <div class="photo" data-photo="${k.id}"></div>
         ${pruh(k)}
@@ -154,8 +155,8 @@
       <ul>${KAVY.filter(k => k.kat === kat.id).map(karta).join('')}</ul>
     </section>`).join('') + `
     <div class="empty" hidden>
-      <p>Tomuhle hledání žádná káva neodpovídá.</p>
-      <button type="button" class="btn">Zrušit hledání</button>
+      <p></p>
+      <button type="button" class="btn">Zobrazit všechny kávy</button>
     </div>`;
 
   function filtruj() {
@@ -164,7 +165,7 @@
     $$('.shelf', grid).forEach(police => {
       let vPolici = 0;
       $$('.cup', police).forEach(el => {
-        const ano = (!typ || typ === police.dataset.kat) && hledatelne.get(el.dataset.id).includes(dotaz);
+        const ano = (!typ || typ === police.dataset.kat || (typ === 'oblibene' && oblibene.ma(`kava:${el.dataset.id}`))) && hledatelne.get(el.dataset.id).includes(dotaz);
         el.hidden = !ano;
         vPolici += ano;
       });
@@ -172,6 +173,8 @@
       pocet += vPolici;
     });
     $('.empty', grid).hidden = pocet > 0;
+    $('.empty p', grid).textContent = typ === 'oblibene' && !dotaz
+      ? 'Zatím tu nic není. Klepni u kávy na srdíčko a najdeš ji tady.' : 'Tomuhle hledání žádná káva neodpovídá.';
     $('#count').textContent = `Počet zobrazených káv: ${pocet}`;
     $$('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.typ === typ));
   }
@@ -222,6 +225,7 @@
                 <button type="button" data-krok="-1" aria-label="Ubrat porci">−</button>
                 <button type="button" data-krok="1" aria-label="Přidat porci">+</button>
               </span>
+              ${oblibene.tlacitko(`kava:${k.id}`, k.nazev, 'Oblíbená')}
             </div>
             <div class="layers">${k.vrstvy.map(v => `
               <ul class="layer">${v.map(c => `
@@ -399,7 +403,7 @@
     }
     if (stranka === 'kavy') {
       const t = new URLSearchParams(dotaz).get('typ') || '';
-      return { view: 'kavy', klic: 'kavy', typ: KATEGORIE.some(k => k.id === t) ? t : '' };
+      return { view: 'kavy', klic: 'kavy', typ: t === 'oblibene' || KATEGORIE.some(k => k.id === t) ? t : '' };
     }
     const view = stranka in TITULKY ? stranka : 'uvod';
     return { view, klic: view };

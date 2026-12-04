@@ -83,6 +83,13 @@ h2:focus { outline: none; }
 }
 .link:hover, .back:hover { background-size: 0 1px; background-position: 100% 88%; }
 
+/* ---------- Srdíčko ---------- */
+.heart { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--zelena); font-weight: 500; }
+.heart svg { width: 24px; height: 24px; fill: transparent; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: fill .3s, transform .3s var(--ease); }
+.heart:hover svg { transform: scale(1.12); }
+.heart:active svg { transform: scale(.85); }
+.heart[aria-pressed="true"] svg { fill: currentColor; }
+
 /* ---------- Horní lišta ---------- */
 .top {
   position: sticky; top: 0; z-index: 20;
@@ -241,6 +248,8 @@ dt { font-weight: 600; }
 
 .shelf { margin-top: clamp(3rem, 6vw, 5rem); }
 .shelf ul { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 3rem clamp(1.25rem, 3vw, 2.5rem); }
+.cup { position: relative; }
+.cup .heart { position: absolute; z-index: 1; top: 0; right: 0; border-radius: 50%; background: rgb(248 239 232 / .75); }
 .cup a { display: block; text-decoration: none; }
 .cup .photo { height: 250px; }
 .cup .photo img, .cup .photo__empty { position: absolute; inset: 0; }
@@ -262,7 +271,7 @@ dt { font-weight: 600; }
 .anatomy .photo.is-loaded img, .stage .photo.is-loaded img { animation: none; }
 .anatomy .photo__empty { margin-inline: 12%; }
 .anatomy h1 { font-size: clamp(2.7rem, 5.2vw, 4.6rem); }
-.portion { display: flex; align-items: center; gap: 1.25rem; margin-top: .8rem; font-size: 1.2rem; color: var(--kava-2); }
+.portion { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: .8rem; font-size: 1.2rem; color: var(--kava-2); }
 .stepper { display: flex; gap: .4rem; }
 .stepper button { width: 44px; height: 44px; border: 1px solid var(--linka); border-radius: 8px; background: none; color: var(--kava); font-size: 1.3rem; line-height: 1; transition: border-color .3s, opacity .3s; }
 .stepper button:hover:enabled { border-color: var(--zelena); }
@@ -396,6 +405,7 @@ dt { font-weight: 600; }
 .cafes__list h3, .cafe h3 { font: 600 1.15rem/1.3 var(--text); }
 .cafes__list h3 button { padding: .3rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .cafes__list h3 button:hover { color: var(--zelena); text-decoration: underline; text-underline-offset: .25em; }
+.cafe__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .cafe__where { color: var(--kava-2); font-size: 1rem; }
 .cafes summary { width: fit-content; padding-block: .3rem; font-size: 1rem; color: var(--kava-2); cursor: pointer; }
 .cafes summary.is-open { color: var(--zelena); font-weight: 600; }
@@ -408,7 +418,7 @@ dt { font-weight: 600; }
 .cafes .maplibregl-popup-content { padding: 1.1rem 1.3rem .8rem; border-radius: 10px; background: var(--smetana); color: var(--kava); font: 1rem/1.5 var(--text); box-shadow: 0 8px 30px rgb(46 28 17 / .22); }
 .cafes .maplibregl-popup-tip { border-top-color: var(--smetana); border-bottom-color: var(--smetana); }
 .cafes .maplibregl-popup-close-button { width: 40px; height: 40px; font-size: 1.4rem; color: var(--kava); }
-.cafes .maplibregl-popup-content h3 { padding-right: 1.6rem; }
+.cafes .maplibregl-popup-content .cafe__head { padding-right: 1.4rem; }
 .cafes .maplibregl-ctrl-attrib { font-size: .72rem; line-height: 1.5; }
 .cafes .maplibregl-ctrl-group { background: var(--smetana); border-radius: 8px; }
 .cafes .maplibregl-ctrl-group button { width: 42px; height: 42px; }
@@ -518,6 +528,8 @@ option { background: var(--smetana); }
   .logo { font-size: 1.45rem; padding-block: .3rem; }
   .foot nav { flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; }
   .foot__in { justify-content: center; }
+  .cafes__find { column-gap: .75rem; }
+  .cafes__find > .btn { flex: 1; padding-inline: .6em; white-space: nowrap; }
   .cafes form { flex: 1 0 100%; max-width: none; }
   .shelf ul { grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
   .cup .photo { height: 180px; }

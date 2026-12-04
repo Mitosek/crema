@@ -78,13 +78,13 @@ for (const b of (await r.json()).results.bindings) {
   if (!URL.canParse(web)) web = '';
   const tel = (t('phone') || t('phone2')).split(/[;,/]/)[0].replace(/[^\d+ ]/g, '').trim();
   const ulice = [t('street'), t('street') && t('num')].filter(Boolean).join(' ');
-  kavarny.set(t('o'), [t('name'), prumer(0), prumer(1), t('hours') && tyden(t('hours')) || '', [ulice, t('city')].filter(Boolean).join(', '), web, tel]);
+  kavarny.set(t('o'), [t('name'), prumer(0), prumer(1), t('hours') && tyden(t('hours')) || '', [ulice, t('city')].filter(Boolean).join(', '), web, tel, t('o').split('.org/')[1]]);
 }
 if (kavarny.size < 3000) throw new Error(`Podezřele málo kaváren: ${kavarny.size}, data nechávám stará`);
 
 const seznam = [...kavarny.values()];
 fs.writeFileSync('js/kavarny-data.js', `/* Data © přispěvatelé OpenStreetMap, licence ODbL. Vytváří nastroje/kavarny.mjs
-   [název, délka, šířka, týden od pondělí, adresa, web, telefon] */
+   [název, délka, šířka, týden od pondělí, adresa, web, telefon, číslo v OpenStreetMap] */
 const KAVARNY_DATUM = '${new Date().toLocaleDateString('cs-CZ')}';
 const KAVARNY = [\n${seznam.map(k => JSON.stringify(k)).join(',\n')}\n];\n`);
 console.log(`Kaváren ${seznam.length}, s otevírací dobou ${seznam.filter(k => k[3]).length}`);
