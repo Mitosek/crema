@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crema – co je ve tvém šálku</title>
+  <meta name="description" content="Přehled teplých, ledových a sladkých káv. U každé uvidíš, jak má vypadat, z čeho se skládá a v jakém poměru.">
+  <meta name="theme-color" content="#f8efe8">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="images/male/kavovar.webp" fetchpriority="high">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="top">
+    <div class="top__in wrap">
+      <a class="logo" href="#/" aria-label="Crema, úvodní stránka">Crema</a>
+      <nav aria-label="Hlavní navigace">
+        <a href="#/o-kave" data-nav="o-kave">O kávě</a>
+        <a href="#/kavy" data-nav="kavy">Kávy</a>
+        <a href="#/priprava" data-nav="priprava">Příprava</a>
+        <a href="#/zajimavosti" data-nav="zajimavosti">Zajímavosti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah" tabindex="-1">
+    <noscript><p class="wrap noscript">Web potřebuje zapnutý JavaScript.</p></noscript>
+
+    <!-- ================= ÚVOD ================= -->
+    <section class="view" data-view="uvod" hidden>
+      <div class="hero">
+        <div class="hero__in wrap">
+          <div class="hero__text">
+            <h1>Co je vlastně ve tvém šálku?</h1>
+            <p class="lead">Dvacet káv rozebraných na mililitry. U každé uvidíš, jak má vypadat a v jakém poměru se míchá.</p>
+            <div class="actions">
+              <a class="btn" href="#/kavy">Prohlédnout kávy</a>
+              <a class="link" href="#/priprava">Jak na pákový stroj</a>
+            </div>
+          </div>
+
+          <div class="machine">
+            <div class="photo" data-photo="kavovar" data-alt="Zelený pákový kávovar s dřevěnou rukojetí" data-eager></div>
+            <button class="dot" style="--x:44%;--y:23%" data-part="displej" aria-label="Displej"></button>
+            <button class="dot" style="--x:57%;--y:24%" data-part="tlakomer" aria-label="Tlakoměr"></button>
+            <button class="dot" style="--x:40%;--y:43%" data-part="paka" aria-label="Páka"></button>
+            <button class="dot" style="--x:62.5%;--y:52%" data-part="tryska" aria-label="Parní tryska"></button>
+          </div>
+        </div>
+
+        <ul class="specs wrap">
+          <li data-part="displej"><strong>28 s</strong><span><b>Displej.</b> Tak dlouho má protékat dobré espresso.</span></li>
+          <li data-part="tlakomer"><strong>9 barů</strong><span><b>Tlakoměr.</b> Tlak, který z kávy vytáhne cremu.</span></li>
+          <li data-part="paka"><strong>18 g</strong><span><b>Páka.</b> Dávka mleté kávy na dvojité espresso.</span></li>
+          <li data-part="tryska"><strong>60 °C</strong><span><b>Tryska.</b> Při téhle teplotě je mléko nejsladší.</span></li>
+        </ul>
+      </div>
+
+      <div class="mixer wrap">
+        <div class="mixer__head">
+          <h2>Přilij mléko a sleduj, co vznikne</h2>
+          <p>Většina mléčných káv začíná stejným espressem. Liší se hlavně tím, kolik mléka k němu přidáš.</p>
+        </div>
+        <div class="mixer__result">
+          <p class="mixer__name" aria-live="polite"><a id="mix-name" href="#/kavy/cortado">Cortado</a></p>
+          <p class="mixer__note" id="mix-note"></p>
+        </div>
+        <div class="mixer__bar" id="mix-bar" aria-hidden="true"><i></i></div>
+        <label class="mixer__label" for="mix">Mléko s pěnou na 30 ml espressa <output id="mix-out" for="mix">30 ml</output></label>
+        <input type="range" id="mix" min="0" max="200" step="5" value="30">
+      </div>
+
+      <div class="menu wrap">
+        <div class="photo menu__photo" data-photo="salek" data-alt="Šálek kávy s mléčným vzorem na podšálku"></div>
+        <div class="menu__list">
+          <h2>Na co máš chuť?</h2>
+          <ul id="home-cats"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O KÁVĚ ================= -->
+    <section class="view" data-view="o-kave" hidden>
+      <div class="intro wrap">
+        <h1>Od třešně k šálku</h1>
+        <p class="lead">Káva je semínko ovoce, které roste v úzkém pásu kolem rovníku. Než se dostane k tobě, projde rukama desítek lidí.</p>
+      </div>
+
+      <div class="wrap duo">
+        <div class="prose">
+          <h2>Kde se vzala</h2>
+          <p>Legenda vypráví o etiopském pastevci Kaldim, kterému kozy po červených bobulích odmítaly spát. Doložené je, že se káva jako nápoj pila v 15. století v Jemenu, kde pomáhala súfijským mnichům bdít při nočních modlitbách.</p>
+          <p>Přes přístav Mokka se dostala do Istanbulu a Benátek, odtud do celé Evropy. První kavárnu v Brně otevřel začátkem 18. století Turek Ahmed, v Praze krátce po něm Georgius Deodatus.</p>
+        </div>
+        <div class="photo photo--wide" data-photo="tresne" data-alt="Větvička kávovníku se zralými červenými třešněmi"></div>
+      </div>
+
+      <div class="wrap origin">
+        <div>
+          <h2>Kde se pěstuje</h2>
+          <p>Kávovník potřebuje teplo bez mrazu, déšť a ideálně nadmořskou výšku. Takové podmínky jsou jen mezi obratníky, v takzvaném kávovém pásu.</p>
+          <p class="small">Přibližný podíl na světové produkci, zaokrouhleno.</p>
+        </div>
+        <ul class="bars">
+          <li style="--v:35"><b>Brazílie</b><span>35 %</span><i></i><em>oříšky, čokoláda, nízká kyselost</em></li>
+          <li style="--v:18"><b>Vietnam</b><span>18 %</span><i></i><em>hlavně robusta, silná a zemitá</em></li>
+          <li style="--v:8"><b>Kolumbie</b><span>8 %</span><i></i><em>karamel, červené ovoce, vyváženost</em></li>
+          <li style="--v:7"><b>Indonésie</b><span>7 %</span><i></i><em>koření, dřevo, plné tělo</em></li>
+          <li style="--v:6"><b>Etiopie</b><span>6 %</span><i></i><em>jasmín, citrusy, borůvky</em></li>
+        </ul>
+      </div>
+
+      <div class="wrap process">
+        <h2>Jak se vyrábí</h2>
+        <ol>
+          <li><h3>Sklizeň</h3><p>Třešně dozrávají postupně, proto se ty nejlepší sbírají ručně. Na jeden kilogram pražené kávy je potřeba přibližně šest kilogramů třešní.</p></li>
+          <li><h3>Zpracování</h3><p>Při suché metodě se třešně suší celé a káva je sladší a ovocnější. Při mokré se dužina nejdřív smyje a chuť je čistší.</p></li>
+          <li><h3>Sušení</h3><p>Zrna leží dny až týdny na slunci, než jejich vlhkost klesne asi na 11 %. Teprve potom snesou cestu přes oceán.</p></li>
+          <li><h3>Pražení</h3><p>Zelená zrna voní po trávě. Kávou se stanou až během 8 až 15 minut kolem 200 °C, kdy zhnědnou, zvětší se a začnou praskat.</p></li>
+          <li><h3>Mletí a příprava</h3><p>Po namletí káva rychle ztrácí vůni. Čím kratší je kontakt s vodou, tím jemnější mletí potřebuješ.</p></li>
+        </ol>
+        <div class="photo photo--wide" data-photo="prazeni" data-alt="Kávová zrna seřazená od zelených po tmavě pražená"></div>
+      </div>
+
+      <div class="wrap species">
+        <h2>Arabika, nebo robusta</h2>
+        <table>
+          <thead><tr><td></td><th scope="col">Arabika</th><th scope="col">Robusta</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chuť</th><td>jemná, ovocná, s kyselostí</td><td>hořčí, zemitá, oříšková</td></tr>
+            <tr><th scope="row">Kofein</th><td>asi 1,2 %</td><td>asi 2,2 %</td></tr>
+            <tr><th scope="row">Kde roste</th><td>v horách, nejčastěji 600–2000 m</td><td>v nížinách, zhruba do 800 m</td></tr>
+            <tr><th scope="row">V espressu</th><td>vůně a sladkost</td><td>hustá crema a síla</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wrap traditions">
+        <div class="traditions__head">
+          <h2>Jak se pije jinde</h2>
+          <div class="photo photo--wide" data-photo="obrad" data-alt="Hliněná konvice jebena a malé šálky při etiopském kávovém obřadu"></div>
+        </div>
+        <dl>
+          <div><dt>Etiopie</dt><dd>Při obřadu se zrna praží před hosty a vaří v hliněné konvici jebena. Nalévají se tři kola, poslednímu se říká baraka, požehnání.</dd></div>
+          <div><dt>Itálie</dt><dd>Espresso se pije vestoje u baru na pár doušků. Cappuccino patří ke snídani, po obědě si ho objednají spíš turisté.</dd></div>
+          <div><dt>Turecko</dt><dd>Ze sedliny v obráceném šálku se věští budoucnost. Příprava i zvyky kolem ní jsou od roku 2013 na seznamu UNESCO.</dd></div>
+          <div><dt>Rakousko</dt><dd>Ve vídeňské kavárně si koupíš hlavně čas. K jedné kávě dostaneš sklenici vody a noviny a nikdo tě nevyhání.</dd></div>
+          <div><dt>Švédsko</dt><dd>Fika je pauza na kávu a něco sladkého. Důležitější než nápoj je, že se u ní všichni na chvíli zastaví.</dd></div>
+          <div><dt>Česko</dt><dd>Turek, tedy mletá káva zalitá vroucí vodou rovnou v hrnku, přežil všechny módní vlny. První pravidlo: nemíchat dno.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= KÁVY ================= -->
+    <section class="view" data-view="kavy" hidden>
+      <div class="intro wrap">
+        <h1>Kávy</h1>
+        <p class="lead">Pruh pod každou kávou ukazuje, z čeho se skládá. Klikni na ni a uvidíš přesné poměry.</p>
+      </div>
+      <div class="filters wrap">
+        <div class="chips" id="chips" role="group" aria-label="Druh kávy"></div>
+        <label class="search"><span class="sr">Hledat kávu nebo surovinu</span>
+          <input type="search" id="search" placeholder="Hledat kávu nebo surovinu" autocomplete="off">
+        </label>
+      </div>
+      <p class="sr" id="count" role="status"></p>
+      <div class="wrap" id="grid"></div>
+    </section>
+
+    <!-- ================= DETAIL KÁVY (plní JavaScript) ================= -->
+    <section class="view" data-view="detail" hidden></section>
+
+    <!-- ================= PŘÍPRAVA ================= -->
+    <section class="view" data-view="priprava" hidden>
+      <div class="intro wrap">
+        <h1>Espresso z pákového stroje</h1>
+        <p class="lead">Sedm kroků od zrn k šálku. První pokusy se nemusí povést, ale jakmile jednou najdeš správné mletí, zvládneš to pokaždé stejně.</p>
+      </div>
+
+      <div class="wrap tools">
+        <h2>Co budeš potřebovat</h2>
+        <div class="chips" id="tools-tabs" role="group" aria-label="Vybavení"></div>
+        <div id="tools"></div>
+      </div>
+
+      <div class="wrap guide">
+        <h2>Krok za krokem</h2>
+        <div class="stage" data-step="1" aria-hidden="true">
+          <div class="photo" data-photo="paka" data-on="1"></div>
+          <div class="photo stage__mid" data-photo="vaha" data-on="2"></div>
+          <div class="photo stage__mid" data-photo="mlynek" data-on="3"></div>
+          <div class="photo" data-photo="paka-namleta" data-on="4"></div>
+          <div class="photo" data-photo="paka-upechovana" data-on="5"></div>
+          <div class="photo stage__tamper" data-photo="pechovadlo" data-on="5"></div>
+          <div class="photo stage__full" data-photo="extrakce" data-on="6"></div>
+          <div class="photo stage__mid" data-photo="espresso" data-on="7"></div>
+          <span class="stage__num"></span>
+        </div>
+        <ol>
+          <li class="guide__step" data-step="1" data-cislo="20 min">
+            <div class="photo guide__photo " data-photo="paka"></div>
+            <h3>Nahřej stroj i páku</h3>
+            <p>Zapni kávovar aspoň 20 minut předem a páku nech zamčenou v něm. Než začneš, pusť přes ni pár vteřin horkou vodu a sítko vytři dosucha.</p>
+            <p class="guide__err"><b>Častá chyba:</b> spěch. Kontrolka svítí dřív, než se prohřeje kov.</p>
+          </li>
+          <li class="guide__step" data-step="2" data-cislo="18 g">
+            <div class="photo guide__photo " data-photo="vaha"></div>
+            <h3>Odvaž zrna</h3>
+            <p>Na dvojité espresso potřebuješ 18 g. Když má tvoje sítko napsanou jinou dávku, drž se jí.</p>
+            <p class="guide__err"><b>Častá chyba:</b> odměřování od oka. Jeden gram změní čas i chuť.</p>
+          </li>
+          <li class="guide__step" data-step="3" data-cislo="jemně">
+            <div class="photo guide__photo guide__photo--tall" data-photo="mlynek"></div>
+            <h3>Namel je najemno</h3>
+            <p>Káva má být jemnější než kuchyňská sůl, ale ne jako mouka. Když ji stiskneš mezi prsty, má držet pohromadě.</p>
+            <p class="guide__err"><b>Častá chyba:</b> mletí do zásoby. Po čtvrt hodině je znát, že káva vyvětrala.</p>
+          </li>
+          <li class="guide__step" data-step="4" data-cislo="do roviny">
+            <div class="photo guide__photo " data-photo="paka-namleta"></div>
+            <h3>Nasyp a urovnej</h3>
+            <p>Nasyp kávu do sítka, rozbij hrudky a prstem nebo jehličkou ji rozprostři až ke krajům. Nesmí v ní zůstat kopeček ani díra.</p>
+            <p class="guide__err"><b>Častá chyba:</b> pěchování kopečku. Uprostřed bude káva hustší a voda ji obteče.</p>
+          </li>
+          <li class="guide__step" data-step="5" data-cislo="1× rovně">
+            <div class="photo guide__photo " data-photo="paka-upechovana"></div>
+            <h3>Upěchuj</h3>
+            <p>Polož pěchovadlo vodorovně a jednou pevně zatlač, dokud káva nepřestane povolovat. Síla není tak důležitá jako rovina. Nakonec otři okraj sítka.</p>
+            <p class="guide__err"><b>Častá chyba:</b> klepání do páky po upěchování. Kotouč praskne a voda si najde zkratku.</p>
+          </li>
+          <li class="guide__step" data-step="6" data-cislo="25–30 s">
+            <div class="photo guide__photo guide__photo--full" data-photo="extrakce"></div>
+            <h3>Zamkni a hned spusť</h3>
+            <p>Pod výlevku dej předehřátý šálek na váze. První kapky se objeví zhruba po pěti vteřinách, potom má káva téct jako teplý med. Zastav na 36 g, i s cremou to vyjde zhruba na 60 ml dvojitého espressa z receptů.</p>
+            <p class="guide__err"><b>Častá chyba:</b> čekání se zamčenou pákou. Horká hlava kávu připaluje.</p>
+          </li>
+          <li class="guide__step" data-step="7" data-cislo="36 g">
+            <div class="photo guide__photo guide__photo--tall" data-photo="espresso"></div>
+            <h3>Zamíchej a ochutnej</h3>
+            <p>Espresso se ve sklenici vrství, proto ho před prvním douškem zamíchej. Pak vyklepni sedlinu a propláchni sítko i hlavu stroje.</p>
+            <p class="guide__err"><b>Častá chyba:</b> změna všeho najednou. Uprav vždy jen jednu věc, jinak nepoznáš, co pomohlo.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap">
+        <div class="shot">
+          <div>
+            <h2>Změř si extrakci</h2>
+            <p>Spusť stopky zároveň s kávovarem. Počítej i první vteřiny, kdy ještě nic neteče.</p>
+            <button type="button" class="btn" id="shot-btn">Spustit</button>
+          </div>
+          <div class="shot__meter">
+            <p class="shot__time" role="timer" aria-live="off"><span id="shot-time">0,0</span> s</p>
+            <div class="shot__bar" id="shot-bar" aria-hidden="true"><i></i></div>
+            <p class="shot__zone" aria-hidden="true"><span>25–30 s</span></p>
+            <p class="shot__res" id="shot-res" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap faults">
+        <h2>Když se to nepovede</h2>
+        <p>Co je s kávou špatně? Rady zkoušej odshora, po jedné.</p>
+        <div class="chips" id="faults-tabs" role="group" aria-label="Co je s kávou špatně"></div>
+        <div id="faults" aria-live="polite"></div>
+      </div>
+
+      <div class="wrap milk">
+        <div class="photo milk__photo" data-photo="konvicka" data-alt="Nerezová konvička s hladkým našlehaným mlékem"></div>
+        <div>
+          <h2>A k tomu mléko</h2>
+          <ol>
+            <li>Nalij studené plnotučné mléko nejvýš pod začátek hubičky.</li>
+            <li>Na vteřinu pusť páru naprázdno, ať z trysky vyteče voda.</li>
+            <li>Ponoř špičku těsně pod hladinu a 2 až 5 vteřin nech mléko tiše syčet.</li>
+            <li>Ponoř trysku hlouběji a nech mléko kroužit, dokud konvička nezačne pálit do ruky. To je asi 60 °C.</li>
+            <li>Trysku hned otři. Konvičkou ťukni o stůl, zakruž a bez čekání nalévej.</li>
+          </ol>
+          <a class="link" href="#/kavy?typ=mlecne">Vybrat kávu s mlékem</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ZAJÍMAVOSTI ================= -->
+    <section class="view" data-view="zajimavosti" hidden>
+      <div class="intro wrap">
+        <h1>Zajímavosti</h1>
+        <p class="lead">Nejdřív si vyzkoušej, co o kávě víš. Pod kvízem najdeš pár historek ke kávě.</p>
+      </div>
+
+      <div class="wrap">
+        <div class="quiz" id="quiz"></div>
+      </div>
+
+      <div class="wrap facts">
+        <h2>Historky ke kávě</h2>
+        <article class="fact fact--big"><h3>První webkamera hlídala konvici s kávou</h3><p>Vědci v Cambridgi v roce 1991 namířili kameru na překapávač, aby nechodili do kuchyňky zbytečně. O dva roky později byl obraz dostupný na webu.</p></article>
+        <article class="fact"><h3>Bach složil kantátu o závislosti na kávě</h3><p>V Kávové kantátě ze 30. let 18. století otec marně přemlouvá dceru, aby přestala pít kávu.</p></article>
+        <article class="fact"><h3>Finové jí vypijí nejvíc</h3><p>Dlouhodobě patří na špičku světa, na osobu spotřebují kolem deseti i více kilogramů ročně.</p></article>
+        <article class="fact"><h3>Někdy je v třešni jen jedno zrno</h3><p>Stává se to asi u pěti procent třešní. Takové zrno je kulaté, říká se mu peaberry a často se prodává zvlášť.</p></article>
+        <article class="fact"><h3>Crema je hlavně plyn</h3><p>Při pražení se v zrnech uzavře oxid uhličitý. Tlak ho rozpustí ve vodě a v šálku se uvolní do drobných bublinek. Stará káva proto skoro žádnou cremu nemá.</p></article>
+        <article class="fact fact--big"><h3>Espresso se narodilo v Turíně</h3><p>Angelo Moriondo si tam v roce 1884 nechal patentovat parní stroj na kávu. Hustou cremu ale přinesly až pákové kávovary Achilla Gaggii ve 40. letech 20. století.</p></article>
+      </div>
+
+      <div class="wrap daily">
+        <h2>Kolik je akorát?</h2>
+        <p>Evropský úřad pro bezpečnost potravin považuje pro zdravé dospělé za bezpečné až 400 mg kofeinu denně, v těhotenství 200 mg.</p>
+        <label for="caf-sel">Kolik šálků to je</label>
+        <div class="daily__calc">
+          <select id="caf-sel"></select>
+          <p aria-live="polite"><strong id="caf-n"></strong> <span id="caf-t"></span></p>
+        </div>
+        <p class="small">Orientační výpočet. Skutečný obsah kofeinu závisí na zrnech i přípravě.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a class="logo" href="#/">Crema</a>
+      <nav aria-label="Navigace v patičce">
+        <a href="#/o-kave">O kávě</a><a href="#/kavy">Kávy</a><a href="#/priprava">Příprava</a><a href="#/zajimavosti">Zajímavosti</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/priprava.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
